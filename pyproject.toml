@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pycbor-rfc8949"
+version = "0.1.0"
+description = "A pure-Python implementation of CBOR (Concise Binary Object Representation), RFC 8949."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Davide Panato", email = "davide.panato@gmail.com" }]
+keywords = ["cbor", "rfc8949", "serialization", "binary", "encoding"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/davidepanato/pyCBOR"
+Repository = "https://github.com/davidepanato/pyCBOR"
+Issues = "https://github.com/davidepanato/pyCBOR/issues"
+Specification = "https://www.rfc-editor.org/rfc/rfc8949.html"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pycbor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
